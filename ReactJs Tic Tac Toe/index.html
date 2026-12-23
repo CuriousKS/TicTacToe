@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>reactjs-tic-tac-toe</title>
+
+
+    <style>
+		button{
+			background-color:red;
+			text-align:right ;}
+		</style> 
+
+  </head>
+  <body>
+    <div id="root"></div>
+    
+   
+<button id=one  set=no  class=XO> _ </button>
+<button id=two  set=no class=XO> _ </button>
+<button id=three  set=no class=XO> _ </button><br/>
+
+<button id=four  set=no class=XO> _ </button>
+<button id=five  set=no class=XO> _ </button>
+<button id=six  set=no class=XO> _ </button><br/>
+
+<button id=seven  set=no class=XO> _ </button>
+<button id=eight  set=no  class=XO> _ </button>
+<button id=nine  set=no class=XO> _ </button><br/>
+
+
+<p class=turn>Turn:X</p>
+<button class=reset>RESET</button>
+
+<p class=win>-</p>
+
+    		<script> 
+					count=0
+					ar=[ ["one","two","three"] ,["four","five","six"],["seven","eight","nine"],
+					["one","four","seven"],["two","five","eight"],["three","six","nine"],
+					["one","five","nine"],["three","five","seven"]  ]
+
+					function isWin(){
+						console.log("win function run")
+						for(let i in ar){
+							x=document.querySelector(  `#${ar[i][0]}`  ) 
+							y=document.querySelector(  `#${ar[i][1]}`  ) 
+							z=document.querySelector(  `#${ar[i][2]}`  ) 
+							
+							if(x.innerText != '_'   &&  y.innerText != '_'   &&  z.innerText != '_'){
+							if(x.innerText==y.innerText   &&   x.innerText==z.innerText){
+							win=document.querySelector(".win")
+							win.innerText=`${x.innerText} WIN THE GAME!`
+							
+							x1=document.querySelectorAll("button.XO") 
+							for(let i in x1){
+						  console.log(">>>",i)
+						  x1[i].setAttribute("set",'yes') 
+						   //x1=doc
+						   }
+						   x2=document.querySelector(".turn") 
+						   x2.innerText='Turn:X'
+							 }  } 
+							   
+							}
+							if(count==9){
+								win=document.querySelector(".win")
+								win.innerText=`GAME DRAWN!`}
+						}
+						
+						
+					function f2(e){
+					count=0
+					  x=document.querySelectorAll("button.XO")
+					  console.log("f2 called",x)
+					  y=document.querySelector(".win")
+					  y.innerText='-' 
+					  e2.innerText='Turn:X'				 
+					  
+					  for(let i in x){
+						  console.log("<<",i,x[i])
+						  x[i].style.backgroundColor='red'
+						  x[i].style.color='black'  
+						  x[i].setAttribute("set",'no')
+						  x[i].innerText="_" 
+						  console.log(">>",i,x[i]) }   
+						} 
+						 
+					
+					function f1(event,e1){
+						if(  e1.getAttribute("set")=='no'  &&  e2.innerText=='Turn:X'){
+							e1.setAttribute("set",'yes')
+							e1.innerText='X'
+							e1.style.backgroundColor='black'
+							e1.style.color='white'
+							e2.innerText='Turn:O'
+							count++ }
+						else if ( e1.getAttribute("set")=='no'  &&  e2.innerText=='Turn:O' ){
+							e1.setAttribute("set",'yes')
+							e1.innerText='O'
+							e1.style.backgroundColor='white'
+							e1.style.color='black'
+							e2.innerText='Turn:X'
+							count++ }
+						else{
+							console.log("from f1",e1.getAttribute("set") ,  e1.getAttribute("set")=='no' , e2.innerText=='Turn:X')
+							 } 
+							
+					isWin()
+					}
+  
+			e1=document.querySelectorAll("button.XO") 
+			e2=document.querySelector("p.turn") 
+			e3=document.querySelector(".reset	") 
+			
+			e3.addEventListener("click", f2) 
+			
+			for(let i in e1){
+			e1[i].addEventListener("click", ()=>f1(event,e1[i])  )  }
+			
+		</script>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
